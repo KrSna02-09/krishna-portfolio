@@ -1,174 +1,103 @@
-/* Base styling & custom scrollbars */
-    body {
-      background-color: #111317;
-      color: #e5e7eb;
-      font-family: 'Inter', system-ui, sans-serif;
-      overflow-x: hidden;
-    }
+/* =========================================================================
 
-    /* Subtle dark scrollbar for terminal & modals */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #111317;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #2e3440;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #434c5e;
-    }
+Krishna Singh Portfolio — Standalone Stylesheet (style.css)
 
-    /* Blinking cursor animation */
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    .cursor-blink {
-      animation: blink 1s infinite;
-    }
+Place this file inside the SAME folder as index.html and script.js
 
-    /* Subtle neon glow utilities */
-    .glow-cyan {
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.14);
-    }
-    .glow-emerald {
-      box-shadow: 0 0 18px rgba(0, 255, 157, 0.14);
-    }
+========================================================================= */
 
-    /* ==================== LIGHT THEME OVERRIDES ==================== */
-    html.light,
-    html.light body {
-      background-color: #f8fafc !important;
-      color: #0f172a !important;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-    html.light header {
-      background-color: rgba(248, 250, 252, 0.92) !important;
-      border-color: rgba(15, 23, 42, 0.1) !important;
-    }
-    html.light footer {
-      background-color: #f8fafc !important;
-      border-color: rgba(15, 23, 42, 0.1) !important;
-    }
-    html.light .bg-bg {
-      background-color: #f1f5f9 !important;
-    }
-    html.light .bg-panel,
-    html.light .bg-panel\/80 {
-      background-color: #ffffff !important;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-    }
-    html.light .bg-\[\#15181e\] {
-      background-color: #e2e8f0 !important;
-    }
-    html.light .bg-\[\#0b0f14\] {
-      background-color: #f1f5f9 !important;
-      color: #0f172a !important;
-    }
-    html.light .bg-gradient-to-r {
-      background-image: linear-gradient(to right, #ffffff, #f0f9ff, #ffffff) !important;
-    }
-    html.light .text-white {
-      color: #0f172a !important;
-    }
-    html.light .text-gray-200,
-    html.light .text-gray-300 {
-      color: #334155 !important;
-    }
-    html.light .text-gray-400,
-    html.light .text-gray-500 {
-      color: #64748b !important;
-    }
-    html.light .placeholder-gray-600::placeholder,
-    html.light .placeholder-gray-500::placeholder {
-      color: #94a3b8 !important;
-    }
-    html.light .text-cyanNeon {
-      color: #0284c7 !important;
-    }
-    html.light .text-emeraldNeon,
-    html.light .text-emeraldNeon\/80,
-    html.light .text-emeraldNeon\/90 {
-      color: #059669 !important;
-    }
-    html.light .bg-cyanNeon {
-      background-color: #0284c7 !important;
-      color: #ffffff !important;
-    }
-    html.light .bg-emeraldNeon {
-      background-color: #059669 !important;
-      color: #ffffff !important;
-    }
-    html.light .bg-cyanNeon\/10,
-    html.light .bg-cyanNeon\/15 {
-      background-color: rgba(2, 132, 199, 0.1) !important;
-    }
-    html.light .bg-emeraldNeon\/10,
-    html.light .bg-emeraldNeon\/15 {
-      background-color: rgba(5, 150, 105, 0.1) !important;
-    }
-    html.light .border-white\/10,
-    html.light .border-white\/15 {
-      border-color: rgba(15, 23, 42, 0.12) !important;
-    }
-    html.light .bg-white\/5 {
-      background-color: rgba(15, 23, 42, 0.04) !important;
-    }
-    html.light .bg-white\/10,
-    html.light .hover\:bg-white\/10:hover {
-      background-color: rgba(15, 23, 42, 0.08) !important;
-    }
-    html.light .glow-cyan {
-      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.1) !important;
-    }
-    html.light ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    html.light ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-    }
-    html.light ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
+html { background-color: #111317; height: 100%; margin: 0; padding: 0; }
 
-    /* Print styles for Resume Modal */
-    @media print {
-      body * {
-        visibility: hidden;
-      }
-      #resume-printable, #resume-printable * {
-        visibility: visible;
-      }
-      #resume-printable {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: #ffffff !important;
-        color: #111827 !important;
-        padding: 24px !important;
-        border: none !important;
-        box-shadow: none !important;
-      }
-      #resume-printable .print-dark-text {
-        color: #111827 !important;
-      }
-      #resume-printable .print-muted-text {
-        color: #4b5563 !important;
-      }
-      #resume-printable .print-border {
-        border-color: #d1d5db !important;
-      }
-      #resume-printable .print-badge {
-        background: #f3f4f6 !important;
-        color: #111827 !important;
-        border: 1px solid #d1d5db !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-    }
+body { background-color: #111317 !important; color: #e5e7eb; font-family: 'Inter', system-ui, -apple-system, sans-serif; overflow-x: hidden; min-height: 100vh !important; margin: 0; padding: 0; display: flex; flex-direction: column; }
+
+/* Full-width responsive layout across all screen sizes */ header > div, main, footer > div { max-width: 100% !important; width: 100% !important; }
+
+main { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; padding-top: 1rem !important; padding-bottom: 1rem !important; }
+
+/* Stretch CLI Terminal to fill full viewport height & push footer down */ #view-terminal:not(.hidden) { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; gap: 1rem; }
+
+#terminal-window { flex: 1 1 auto !important; width: 100% !important; min-height: calc(100vh - 255px) !important; max-height: calc(100vh - 255px) !important; }
+
+footer { margin-top: auto !important; background-color: #111317; }
+
+/* Subtle dark scrollbar for terminal & modals */ ::-webkit-scrollbar { width: 6px; height: 6px; }
+
+::-webkit-scrollbar-track { background: #111317; }
+
+::-webkit-scrollbar-thumb { background: #2e3440; border-radius: 9999px; }
+
+::-webkit-scrollbar-thumb:hover { background: #434c5e; }
+
+/* Blinking cursor animation */ @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+.cursor-blink { animation: blink 1s infinite; }
+
+/* Subtle neon glow utilities */ .glow-cyan { box-shadow: 0 0 18px rgba(0, 240, 255, 0.14); }
+
+.glow-emerald { box-shadow: 0 0 18px rgba(0, 255, 157, 0.14); }
+
+/* ==================== LIGHT THEME OVERRIDES ==================== */ html.light, html.light body { background-color: #f8fafc !important; color: #0f172a !important; transition: background-color 0.25s ease, color 0.25s ease; }
+
+html.light header { background-color: rgba(248, 250, 252, 0.92) !important; border-color: rgba(15, 23, 42, 0.1) !important; }
+
+html.light footer { background-color: #f8fafc !important; border-color: rgba(15, 23, 42, 0.1) !important; }
+
+html.light .bg-bg { background-color: #f1f5f9 !important; }
+
+html.light .bg-panel, html.light [class~="bg-panel/80"] { background-color: #ffffff !important; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06); }
+
+html.light [class~="bg-[#15181e]"] { background-color: #e2e8f0 !important; }
+
+html.light [class~="bg-[#0b0f14]"] { background-color: #f1f5f9 !important; color: #0f172a !important; }
+
+html.light .bg-gradient-to-r { background-image: linear-gradient(to right, #ffffff, #f0f9ff, #ffffff) !important; }
+
+html.light .text-white { color: #0f172a !important; }
+
+html.light .text-gray-200, html.light .text-gray-300 { color: #334155 !important; }
+
+html.light .text-gray-400, html.light .text-gray-500 { color: #64748b !important; }
+
+html.light .placeholder-gray-600::placeholder, html.light .placeholder-gray-500::placeholder { color: #94a3b8 !important; }
+
+html.light .text-cyanNeon { color: #0284c7 !important; }
+
+html.light .text-emeraldNeon, html.light [class~="text-emeraldNeon/80"], html.light [class~="text-emeraldNeon/90"] { color: #059669 !important; }
+
+html.light .bg-cyanNeon { background-color: #0284c7 !important; color: #ffffff !important; }
+
+html.light .bg-emeraldNeon { background-color: #059669 !important; color: #ffffff !important; }
+
+html.light [class~="bg-cyanNeon/10"], html.light [class~="bg-cyanNeon/15"] { background-color: rgba(2, 132, 199, 0.1) !important; }
+
+html.light [class~="bg-emeraldNeon/10"], html.light [class~="bg-emeraldNeon/15"] { background-color: rgba(5, 150, 105, 0.1) !important; }
+
+html.light [class~="border-white/10"], html.light [class~="border-white/15"] { border-color: rgba(15, 23, 42, 0.12) !important; }
+
+html.light [class~="bg-white/5"] { background-color: rgba(15, 23, 42, 0.04) !important; }
+
+html.light [class~="bg-white/10"], html.light [class~="hover:bg-white/10"]:hover { background-color: rgba(15, 23, 42, 0.08) !important; }
+
+html.light .glow-cyan { box-shadow: 0 10px 30px rgba(2, 132, 199, 0.1) !important; }
+
+html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+
+html.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+html.light ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ==================== PRINT STYLES (RESUME PDF) ==================== */ @media print { body * { visibility: hidden; }
+
+#resume-printable, #resume-printable * { visibility: visible; }
+
+#resume-printable { position: absolute; left: 0; top: 0; width: 100%; background: #ffffff !important; color: #111827 !important; padding: 24px !important; border: none !important; box-shadow: none !important; }
+
+#resume-printable .print-dark-text { color: #111827 !important; }
+
+#resume-printable .print-muted-text { color: #4b5563 !important; }
+
+#resume-printable .print-border { border-color: #d1d5db !important; }
+
+#resume-printable .print-badge { background: #f3f4f6 !important; color: #111827 !important; border: 1px solid #d1d5db !important; }
+
+.no-print { display: none !important; } }

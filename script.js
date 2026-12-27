@@ -10,7 +10,7 @@ const PORTFOLIO_DATA = {
   headline: "Cloud & DevOps Engineer | Python & Automation",
   location: "Mumbai, India",
   availability: "Open to Cloud & DevOps, Python Automation & Junior QA roles",
-  bio: "Cloud & DevOps Engineer with a strong foundation in cloud administration, Python scripting, and automation. Passionate about building reliable infrastructure, hardening systems, and sharing practical DevOps knowledge through 'Learn DevOps'.",
+  bio: "Detail-oriented Cloud & DevOps Engineer with a strong foundation in cloud administration, Python scripting, and automation. Passionate about building reliable infrastructure, hardening systems, and sharing practical DevOps knowledge through 'Learn DevOps'.",
   socials: {
     creatorHandle: "@devops_with_noob",
     email: "krishna02092004@gmail.com",
@@ -138,7 +138,12 @@ const PORTFOLIO_DATA = {
 // =========================================================================
 const BLOG_STORAGE_KEY = "krishna_portfolio_blogs_v1";
 const THEME_STORAGE_KEY = "krishna_portfolio_theme_v1";
+const ADMIN_SESSION_KEY = "krishna_portfolio_admin_v1";
+// Change this passcode to your own private secret before deploying
+const ADMIN_PASSCODE = "krishna@2026";
 const FENCE = String.fromCharCode(96).repeat(3);
+
+let isAdmin = false;
 
 const STARTER_BLOGS = [
   {
@@ -281,8 +286,9 @@ const QUICK_COMMANDS = [
   "whoami",
   "ls projects/",
   "cat skills.json",
+  "./run-tests.sh",
   "ls blog/",
-  "write",
+  "socials",
   "gui",
   "clear"
 ];
@@ -299,6 +305,8 @@ const ALL_COMMANDS = [
   "./run-tests.sh",
   "write",
   "nano blog",
+  "sudo login",
+  "logout",
   "socials",
   "contact",
   "gui",
@@ -308,6 +316,107 @@ const ALL_COMMANDS = [
   "sudo rm -rf /",
   "clear"
 ];
+
+// =========================================================================
+// OWNER / ADMIN AUTHENTICATION (READ-ONLY FOR VISITORS)
+// =========================================================================
+function initAdminState() {
+  try {
+    isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
+  } catch (err) {
+    isAdmin = false;
+  }
+  updateAdminUI();
+}
+
+function updateAdminUI() {
+  const adminControls = document.getElementById("blog-admin-controls");
+  const authBtn = document.getElementById("btn-admin-auth");
+
+  if (adminControls) {
+    if (isAdmin) adminControls.classList.remove("hidden");
+    else adminControls.classList.add("hidden");
+  }
+
+  if (authBtn) {
+    if (isAdmin) {
+      authBtn.innerHTML = `<span>🔓</span><span>Lock Admin</span>`;
+      authBtn.className = "px-3.5 py-2.5 rounded-xl bg-emeraldNeon/15 hover:bg-emeraldNeon/25 text-emeraldNeon border border-emeraldNeon/30 font-mono text-xs transition-all flex items-center gap-1.5";
+      authBtn.setAttribute("title", "Lock Owner Mode");
+    } else {
+      authBtn.innerHTML = `<span>🔒</span><span>Owner</span>`;
+      authBtn.className = "px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white border border-white/10 font-mono text-xs transition-all flex items-center gap-1.5";
+      authBtn.setAttribute("title", "Owner Login to manage blog posts");
+    }
+  }
+
+  // Refresh reader actions if a post is currently open
+  if (currentReadingSlug) {
+    const post = blogPosts.find(p => p.slug === currentReadingSlug);
+    if (post) renderReaderActions(post);
+  }
+}
+
+function handleAdminAuthClick() {
+  if (isAdmin) {
+    logoutAdmin();
+  } else {
+    openAdminLoginModal();
+  }
+}
+
+function openAdminLoginModal() {
+  const modal = document.getElementById("admin-login-modal");
+  const input = document.getElementById("admin-passcode-input");
+  const errEl = document.getElementById("admin-login-error");
+  if (!modal) return;
+
+  if (input) input.value = "";
+  if (errEl) {
+    errEl.textContent = "";
+    errEl.classList.add("hidden");
+  }
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  setTimeout(() => { if (input) input.focus(); }, 60);
+}
+
+function handleAdminLogin(event) {
+  event.preventDefault();
+  const input = document.getElementById("admin-passcode-input");
+  const errEl = document.getElementById("admin-login-error");
+  if (!input) return;
+
+  if (input.value === ADMIN_PASSCODE) {
+    isAdmin = true;
+    try {
+      sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
+    } catch (err) {
+      // Ignore storage errors
+    }
+    closeModal("admin-login-modal");
+    updateAdminUI();
+    renderBlogList();
+  } else if (errEl) {
+    errEl.textContent = "Access denied: Incorrect passcode.";
+    errEl.classList.remove("hidden");
+    input.value = "";
+    input.focus();
+  }
+}
+
+function logoutAdmin() {
+  isAdmin = false;
+  pendingDeleteId = null;
+  try {
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  } catch (err) {
+    // Ignore storage errors
+  }
+  updateAdminUI();
+  renderBlogList();
+}
 
 // =========================================================================
 // THEME ENGINE (DARK / LIGHT MODE)
@@ -363,6 +472,7 @@ function toggleTheme() {
 // =========================================================================
 function init() {
   initTheme();
+  initAdminState();
   document.getElementById("footer-year").textContent = new Date().getFullYear();
   loadBlogPosts();
   renderQuickChips();
@@ -452,8 +562,9 @@ function escapeHTML(str) {
 function printWelcomeBanner() {
   const banner = `
     <div class="text-cyanNeon font-semibold leading-snug mb-1">
-      
-    <br> KRISHNA SINGH // CLOUD &amp; DEVOPS ENGINEER  <br/>
+      ╔══════════════════════════════════════════════════════════════╗<br/>
+      ║  KRISHNA SINGH // CLOUD &amp; DEVOPS ENGINEER PORTFOLIO v2.0     ║<br/>
+      ╚══════════════════════════════════════════════════════════════╝
     </div>
     <div class="text-gray-300">
       Welcome! Type <span class="text-emeraldNeon font-semibold">'help'</span> to see available commands, or click any quick chip below.
@@ -574,11 +685,25 @@ function runCommand(rawCmd) {
     const slug = cmd.slice("read ".length).trim().replace(/\.md$/, "");
     cmdReadBlog(slug);
   } else if (lower === "write" || lower === "nano blog") {
+    if (!isAdmin) {
+      appendOutput(`<div class="text-red-400">Permission denied: Only the portfolio owner can write posts. Run <span class="text-cyanNeon">'sudo login'</span> to authenticate.</div>`);
+      return;
+    }
     appendOutput(`<div class="text-emeraldNeon">Opening Blog Writer in nano-gui mode...</div>`);
     setTimeout(() => {
       switchMode("blog");
       openBlogEditor();
     }, 220);
+  } else if (lower === "sudo login") {
+    if (isAdmin) {
+      appendOutput(`<div class="text-emeraldNeon">Already authenticated as Owner (Admin Mode unlocked).</div>`);
+    } else {
+      appendOutput(`<div class="text-cyanNeon">Opening Owner authentication prompt...</div>`);
+      openAdminLoginModal();
+    }
+  } else if (lower === "logout") {
+    logoutAdmin();
+    appendOutput(`<div class="text-yellow-400">Owner session locked. Blog is now read-only.</div>`);
   } else if (lower === "cat skills.json") {
     cmdCatSkills();
   } else if (lower === "./run-tests.sh") {
@@ -615,6 +740,7 @@ function cmdHelp() {
     ["ls / ls projects/", "List directories and featured projects"],
     ["cat projects/<name>", "Print detailed specs for a specific project"],
     ["cat skills.json", "Display syntax-highlighted technical skills"],
+    ["./run-tests.sh", "Run live automated QA & DevOps verification suite"],
     ["ls blog/ (or blog)", "List all blog posts & learning notes"],
     ["cat blog/<slug>", "Read a blog post right inside the terminal"],
     ["write (or nano blog)", "Open the Blog Editor to write a new post"],
@@ -643,6 +769,7 @@ function cmdLsRoot() {
       <button onclick="runCommand('ls projects/')" class="text-cyanNeon hover:underline font-semibold">projects/</button>
       <button onclick="runCommand('ls blog/')" class="text-cyanNeon hover:underline font-semibold">blog/</button>
       <button onclick="runCommand('cat skills.json')" class="text-gray-200 hover:text-emeraldNeon">skills.json</button>
+      <button onclick="runCommand('./run-tests.sh')" class="text-emeraldNeon hover:underline">run-tests.sh*</button>
       <button onclick="runCommand('cat learn-devops.txt')" class="text-gray-200 hover:text-emeraldNeon">learn-devops.txt</button>
     </div>
   `);
@@ -1205,7 +1332,7 @@ function renderBlogList() {
     grid.innerHTML = `
       <div class="col-span-full bg-panel border border-white/10 rounded-2xl p-10 text-center space-y-2">
         <p class="text-gray-300 font-mono text-sm">No matching posts found.</p>
-        <button onclick="openBlogEditor()" class="text-xs font-mono text-emeraldNeon hover:underline">+ Write a new post</button>
+        ${isAdmin ? `<button onclick="openBlogEditor()" class="text-xs font-mono text-emeraldNeon hover:underline">+ Write a new post</button>` : ""}
       </div>
     `;
     return;
@@ -1274,6 +1401,16 @@ function renderReaderActions(post) {
   const container = document.getElementById("reader-actions");
   if (!container) return;
 
+  // Visitors can only download .md; Edit & Delete are strictly Owner-only
+  if (!isAdmin) {
+    container.innerHTML = `
+      <button onclick="downloadPostMarkdown('${post.id}')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-cyanNeon transition-all">
+        Download .md
+      </button>
+    `;
+    return;
+  }
+
   const isConfirming = pendingDeleteId === post.id;
   container.innerHTML = `
     <button onclick="openBlogEditor('${post.id}')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-gray-200 transition-all">
@@ -1292,6 +1429,7 @@ function renderReaderActions(post) {
 }
 
 function requestDeletePost(id) {
+  if (!isAdmin) { openAdminLoginModal(); return; }
   pendingDeleteId = id;
   const post = blogPosts.find(p => p.id === id);
   if (post) renderReaderActions(post);
@@ -1304,6 +1442,7 @@ function cancelDeletePost(id) {
 }
 
 function confirmDeletePost(id) {
+  if (!isAdmin) { openAdminLoginModal(); return; }
   blogPosts = blogPosts.filter(p => p.id !== id);
   saveBlogsToStorage();
   closeBlogReader();
@@ -1318,6 +1457,11 @@ function closeBlogReader() {
 }
 
 function openBlogEditor(postId = null) {
+  if (!isAdmin) {
+    openAdminLoginModal();
+    return;
+  }
+
   const modal = document.getElementById("blog-editor-modal");
   const titleHeading = document.getElementById("editor-modal-title");
   const submitBtn = document.getElementById("editor-submit-btn");
@@ -1398,6 +1542,10 @@ function insertMarkdown(type) {
 
 function saveBlogPost(event) {
   event.preventDefault();
+  if (!isAdmin) {
+    openAdminLoginModal();
+    return;
+  }
   const id = document.getElementById("editor-post-id").value;
   const title = document.getElementById("editor-title").value.trim();
   const tagsRaw = document.getElementById("editor-tags").value;
@@ -1465,6 +1613,10 @@ function downloadPostMarkdown(postId) {
 }
 
 function exportAllBlogsJSON() {
+  if (!isAdmin) {
+    openAdminLoginModal();
+    return;
+  }
   const json = JSON.stringify(blogPosts, null, 2);
   triggerFileDownload("krishna-learning-log-backup.json", json, "application/json");
 }
@@ -1487,6 +1639,7 @@ document.addEventListener("keydown", (e) => {
     closeModal("project-modal");
     closeModal("resume-modal");
     closeModal("blog-editor-modal");
+    closeModal("admin-login-modal");
   }
 });
 
