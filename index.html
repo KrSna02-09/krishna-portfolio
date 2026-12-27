@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+
+<html lang="en" class="dark">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Krishna Singh | Cloud &amp; DevOps Engineer</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+
+    tailwind.config = {
+
+      darkMode: 'class',
+
+      theme: {
+
+        extend: {
+
+          colors: {
+
+            bg: '#111317',
+
+            panel: '#1a1d24',
+
+            panelHover: '#222630',
+
+            cyanNeon: '#00f0ff',
+
+            emeraldNeon: '#00ff9d',
+
+          },
+
+          fontFamily: {
+
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+
+            mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
+
+          },
+
+        },
+
+      },
+
+    };
+
+  </script>
+
+  <!-- External Stylesheet -->
+
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body class="bg-bg text-gray-200 font-sans overflow-x-hidden min-h-screen flex flex-col selection:bg-cyanNeon/20 selection:text-cyanNeon">
+
+
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+
+  <header class="sticky top-0 z-40 bg-bg/90 backdrop-blur-md border-b border-white/10">
+
+    <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+
+      <!-- Brand Prompt -->
+
+      <button onclick="switchMode('terminal')" class="flex items-center gap-2 font-mono text-sm sm:text-base font-semibold tracking-tight text-white hover:text-cyanNeon transition-colors text-left">
+
+        <span class="w-2.5 h-2.5 rounded-full bg-emeraldNeon shadow-[0_0_8px_#00ff9d]"></span>
+
+        <span>krishna@portfolio:<span class="text-cyanNeon">~</span>$</span>
+
+      </button>
+
+
+
+      <!-- Mode Switcher, Theme Toggle & Resume Button -->
+
+      <div class="flex items-center gap-2 sm:gap-3">
+
+        <!-- Segmented Toggle (3 Views) -->
+
+        <div class="flex items-center bg-panel p-1 rounded-xl border border-white/10" role="tablist" aria-label="View Mode">
+
+          <button
+
+            id="btn-mode-terminal"
+
+            onclick="switchMode('terminal')"
+
+            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-medium transition-all flex items-center gap-1.5"
+
+            role="tab"
+
+            aria-selected="true"
+
+          >
+
+            <span>&gt;_</span>
+
+            <span class="hidden sm:inline">Terminal</span>
+
+          </button>
+
+          <button
+
+            id="btn-mode-gui"
+
+            onclick="switchMode('gui')"
+
+            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-sans font-medium transition-all flex items-center gap-1.5"
+
+            role="tab"
+
+            aria-selected="false"
+
+          >
+
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+
+            </svg>
+
+            <span>Portfolio</span>
+
+          </button>
+
+          <button
+
+            id="btn-mode-blog"
+
+            onclick="switchMode('blog')"
+
+            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-sans font-medium transition-all flex items-center gap-1.5"
+
+            role="tab"
+
+            aria-selected="false"
+
+          >
+
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+
+            </svg>
+
+            <span>Blog</span>
+
+            <span id="nav-blog-count" class="px-1.5 py-0.5 rounded-md bg-white/10 text-[10px] font-mono leading-none">3</span>
+
+          </button>
+
+        </div>
+
+
+
+        <!-- Theme Toggle Button (Dark / Light) -->
+
+        <button
+
+          id="btn-theme-toggle"
+
+          onclick="toggleTheme()"
+
+          class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-cyanNeon/50 transition-all flex items-center justify-center"
+
+          aria-label="Toggle Dark and Light Theme"
+
+          title="Switch to Light Mode"
+
+        >
+
+          <!-- Sun Icon (shown in Dark Mode) -->
+
+          <svg id="icon-sun" class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+
+          </svg>
+
+          <!-- Moon Icon (shown in Light Mode) -->
+
+          <svg id="icon-moon" class="w-4 h-4 text-cyanNeon hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+
+          </svg>
+
+        </button>
+
+
+
+        <!-- Resume Button -->
+
+        <button
+
+          onclick="openResumeModal()"
+
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-cyanNeon/50 transition-all flex items-center gap-1.5"
+
+        >
+
+          <svg class="w-4 h-4 text-cyanNeon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+
+          </svg>
+
+          <span class="hidden sm:inline">Resume (PDF)</span>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+
+  <main class="flex-1 flex flex-col w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+
+
+
+    <!-- ==================== 1. INTERACTIVE TERMINAL MODE ==================== -->
+
+    <section id="view-terminal" class="flex-1 flex flex-col gap-4">
+
+      <!-- Terminal Window -->
+
+      <div
+
+        id="terminal-window"
+
+        onclick="focusTerminalInput()"
+
+        class="w-full flex-1 bg-panel border border-white/15 rounded-2xl overflow-hidden shadow-2xl glow-cyan flex flex-col min-h-[420px] cursor-text"
+
+      >
+
+        <!-- Terminal Title Bar -->
+
+        <div class="bg-[#15181e] px-4 py-3 border-b border-white/10 flex items-center justify-between select-none">
+
+          <div class="flex items-center gap-2">
+
+            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+
+            <span class="w-3 h-3 rounded-full bg-yellow-400/80"></span>
+
+            <span class="w-3 h-3 rounded-full bg-emeraldNeon/80"></span>
+
+          </div>
+
+          <div class="font-mono text-xs text-gray-400 truncate px-2">
+
+            krishna@dev: ~ (bash)
+
+          </div>
+
+          <div class="font-mono text-[11px] text-emeraldNeon/80 hidden sm:flex items-center gap-1.5">
+
+            <span class="w-1.5 h-1.5 rounded-full bg-emeraldNeon"></span>
+
+            SSH: CONNECTED
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Terminal Output & Input Area -->
+
+        <div id="terminal-body" class="flex-1 p-4 sm:p-6 font-mono text-xs sm:text-sm overflow-y-auto space-y-2.5 leading-relaxed">
+
+          <!-- Output lines injected dynamically by script.js -->
+
+          <div id="terminal-output" class="space-y-2.5"></div>
+
+
+
+          <!-- Active Command Prompt Line -->
+
+          <div id="terminal-input-line" class="flex items-center gap-2 pt-1">
+
+            <span class="text-emeraldNeon font-semibold shrink-0">krishna@dev</span>
+
+            <span class="text-gray-500 shrink-0">:</span>
+
+            <span class="text-cyanNeon font-semibold shrink-0">~</span>
+
+            <span class="text-gray-400 shrink-0">$</span>
+
+            <input
+
+              id="terminal-input"
+
+              type="text"
+
+              autocomplete="off"
+
+              autocorrect="off"
+
+              autocapitalize="off"
+
+              spellcheck="false"
+
+              placeholder="Type a command (e.g., help, ls blog/, write, ./run-tests.sh)..."
+
+              class="flex-1 bg-transparent border-none outline-none text-white placeholder-gray-600 font-mono text-xs sm:text-sm caret-cyanNeon"
+
+              aria-label="Terminal Command Input"
+
+            />
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Quick Command Chips Bar -->
+
+      <div class="bg-panel/80 border border-white/10 rounded-2xl p-3.5 sm:p-4">
+
+        <div class="flex items-center justify-between mb-2.5">
+
+          <span class="text-xs font-mono text-gray-400 uppercase tracking-wider">Quick Commands (Click to run)</span>
+
+          <span class="text-[11px] font-mono text-gray-500 hidden sm:inline">Tip: Use ↑/↓ for history • Tab to autocomplete</span>
+
+        </div>
+
+        <div id="quick-chips" class="flex flex-wrap gap-2">
+
+          <!-- Chips rendered by script.js -->
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ==================== 2. STANDARD RECRUITER / GUI MODE ==================== -->
+
+    <section id="view-gui" class="hidden space-y-12 pb-12">
+
+
+
+      <!-- Hero Section -->
+
+      <div class="bg-panel border border-white/10 rounded-2xl p-6 sm:p-10 relative overflow-hidden">
+
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-cyanNeon/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-emeraldNeon/10 rounded-full blur-3xl pointer-events-none"></div>
+
+
+
+        <div class="relative z-10 max-w-4xl space-y-5">
+
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldNeon/10 border border-emeraldNeon/30 text-emeraldNeon text-xs font-mono">
+
+            <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-pulse"></span>
+
+            Available For DevOps/Cloud, QA Engineer &amp; Python Roles
+
+          </div>
+
+
+
+          <h1 id="gui-name" class="text-3xl sm:text-5xl font-bold text-white tracking-tight"></h1>
+
+          <p id="gui-headline" class="text-lg sm:text-xl text-cyanNeon font-mono font-medium"></p>
+
+          <p id="gui-bio" class="text-gray-300 text-sm sm:text-base leading-relaxed"></p>
+
+
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+
+            <button
+
+              onclick="openResumeModal()"
+
+              class="px-5 py-2.5 rounded-xl bg-cyanNeon text-bg font-mono font-semibold text-sm hover:bg-cyanNeon/90 transition-all shadow-lg shadow-cyanNeon/20 flex items-center gap-2"
+
+            >
+
+              <span>Download Resume</span>
+
+            </button>
+
+            <button
+
+              onclick="switchMode('blog')"
+
+              class="px-5 py-2.5 rounded-xl bg-emeraldNeon/15 hover:bg-emeraldNeon/25 text-emeraldNeon border border-emeraldNeon/30 font-mono font-medium text-sm transition-all flex items-center gap-2"
+
+            >
+
+              <span>Read My Blog</span>
+
+            </button>
+
+            <button
+
+              onclick="switchMode('terminal')"
+
+              class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 hover:text-white border border-white/10 font-mono text-sm transition-all"
+
+            >
+
+              &gt;_ Switch to Terminal
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Technical Skills Grid -->
+
+      <div class="space-y-5">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-2xl font-bold text-white tracking-tight">Technical Skills</h2>
+
+            <p class="text-sm text-gray-400 mt-1">Core competencies across quality assurance, scripting, and cloud infrastructure.</p>
+
+          </div>
+
+          <span class="hidden sm:inline-block font-mono text-xs text-cyanNeon/80 bg-cyanNeon/10 border border-cyanNeon/20 px-3 py-1 rounded-lg">cat skills.json</span>
+
+        </div>
+
+        <div id="gui-skills-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <!-- Skill cards rendered by script.js -->
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Featured Projects -->
+
+      <div class="space-y-5">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-2xl font-bold text-white tracking-tight">Featured Projects</h2>
+
+            <p class="text-sm text-gray-400 mt-1">Hands-on engineering labs, automation suites, and developer tools.</p>
+
+          </div>
+
+          <span class="hidden sm:inline-block font-mono text-xs text-emeraldNeon/80 bg-emeraldNeon/10 border border-emeraldNeon/20 px-3 py-1 rounded-lg">ls projects/</span>
+
+        </div>
+
+        <div id="gui-projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- Project cards rendered by script.js -->
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Experience Section -->
+
+      <div class="space-y-5">
+
+        <div class="flex items-center justify-between">
+
+          <div>
+
+            <h2 class="text-2xl font-bold text-white tracking-tight">Experience</h2>
+
+            <p class="text-sm text-gray-400 mt-1">Hands-on quality assurance, API &amp; database verification, and defect lifecycle management.</p>
+
+          </div>
+
+        </div>
+
+        <div class="bg-panel border border-white/10 rounded-2xl p-6 space-y-4">
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+
+            <div>
+
+              <h3 class="text-lg font-bold text-white">QA Engineer | upGrad</h3>
+
+              <p class="text-sm font-mono text-cyanNeon">Manual, API (Postman) &amp; Database (SQL) Testing • Jira</p>
+
+            </div>
+
+            <span class="text-xs font-mono text-emeraldNeon bg-emeraldNeon/10 border border-emeraldNeon/25 px-3 py-1 rounded-lg w-fit">Full-Time</span>
+
+          </div>
+
+          <ul class="space-y-2.5 text-sm text-gray-300 pt-1">
+
+            <li class="flex items-start gap-2">
+
+              <span class="text-emeraldNeon mt-0.5">▹</span>
+
+              <span>Perform <strong class="text-white font-semibold">Manual Testing</strong> to validate application functionality, usability, and overall software quality.</span>
+
+            </li>
+
+            <li class="flex items-start gap-2">
+
+              <span class="text-emeraldNeon mt-0.5">▹</span>
+
+              <span>Perform <strong class="text-white font-semibold">API Testing</strong> using Postman to validate API requests, responses, HTTP status codes, response headers, payloads, and data accuracy.</span>
+
+            </li>
+
+            <li class="flex items-start gap-2">
+
+              <span class="text-emeraldNeon mt-0.5">▹</span>
+
+              <span>Perform <strong class="text-white font-semibold">Database Testing</strong> by executing SQL queries to fetch, verify, and validate database records against expected application results.</span>
+
+            </li>
+
+            <li class="flex items-start gap-2">
+
+              <span class="text-emeraldNeon mt-0.5">▹</span>
+
+              <span>Conduct <strong class="text-white font-semibold">Functional Testing, Regression Testing, Smoke Testing, and Retesting</strong> to ensure application stability.</span>
+
+            </li>
+
+            <li class="flex items-start gap-2">
+
+              <span class="text-emeraldNeon mt-0.5">▹</span>
+
+              <span>Use <strong class="text-white font-semibold">Jira</strong> for bug tracking, defect reporting, prioritization, status tracking, and collaboration with development teams.</span>
+
+            </li>
+
+            <li class="flex items-start gap-2">
+
+              <span class="text-emeraldNeon mt-0.5">▹</span>
+
+              <span>Validate end-to-end application workflows to ensure seamless interaction between frontend, backend, APIs, and databases.</span>
+
+            </li>
+
+            <li class="flex items-start gap-2">
+
+              <span class="text-emeraldNeon mt-0.5">▹</span>
+
+              <span>Collaborate with developers, business analysts, and other QA team members to improve product quality.</span>
+
+            </li>
+
+            <li class="flex items-start gap-2">
+
+              <span class="text-emeraldNeon mt-0.5">▹</span>
+
+              <span>Maintain test documentation, test execution reports, and defect reports.</span>
+
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Latest from the Blog Strip -->
+
+      <div class="space-y-5">
+
+        <div class="flex items-center justify-between gap-4">
+
+          <div>
+
+            <h2 class="text-2xl font-bold text-white tracking-tight">Latest from the Blog</h2>
+
+            <p class="text-sm text-gray-400 mt-1">Recent learning notes on QA, Python, Linux, Networking &amp; DevOps.</p>
+
+          </div>
+
+          <button
+
+            onclick="switchMode('blog')"
+
+            class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-cyanNeon border border-white/10 font-mono text-xs transition-all shrink-0"
+
+          >
+
+            View All Posts →
+
+          </button>
+
+        </div>
+
+        <div id="gui-latest-blogs" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <!-- Latest 3 blog cards rendered by script.js -->
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Contact Section -->
+
+      <div id="gui-contact" class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+        <!-- Contact Info -->
+
+        <div class="lg:col-span-2 bg-panel border border-white/10 rounded-2xl p-6 space-y-6">
+
+          <div>
+
+            <h2 class="text-2xl font-bold text-white tracking-tight">Let's Connect</h2>
+
+            <p class="text-sm text-gray-400 mt-1">Open to full-time opportunities, freelance QA automation, and technical collaborations.</p>
+
+          </div>
+
+          <div id="gui-contact-links" class="space-y-3 font-mono text-sm">
+
+            <!-- Populated by script.js -->
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Contact Form -->
+
+        <div class="lg:col-span-3 bg-panel border border-white/10 rounded-2xl p-6">
+
+          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+              <div>
+
+                <label for="contact-name" class="block text-xs font-mono text-gray-400 mb-1.5">Your Name</label>
+
+                <input
+
+                  id="contact-name"
+
+                  type="text"
+
+                  required
+
+                  placeholder="Jane Doe"
+
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-white/10 focus:border-cyanNeon outline-none text-sm text-white placeholder-gray-600 transition-colors"
+
+                />
+
+              </div>
+
+              <div>
+
+                <label for="contact-email" class="block text-xs font-mono text-gray-400 mb-1.5">Email Address</label>
+
+                <input
+
+                  id="contact-email"
+
+                  type="email"
+
+                  required
+
+                  placeholder="jane@company.com"
+
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-white/10 focus:border-cyanNeon outline-none text-sm text-white placeholder-gray-600 transition-colors"
+
+                />
+
+              </div>
+
+            </div>
+
+            <div>
+
+              <label for="contact-message" class="block text-xs font-mono text-gray-400 mb-1.5">Message</label>
+
+              <textarea
+
+                id="contact-message"
+
+                rows="4"
+
+                required
+
+                placeholder="Tell me about the role or project..."
+
+                class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-white/10 focus:border-cyanNeon outline-none text-sm text-white placeholder-gray-600 transition-colors resize-none"
+
+              ></textarea>
+
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+
+              <button
+
+                type="submit"
+
+                class="px-5 py-2.5 rounded-xl bg-emeraldNeon text-bg font-mono font-semibold text-sm hover:bg-emeraldNeon/90 transition-all shadow-lg shadow-emeraldNeon/15"
+
+              >
+
+                Send Message
+
+              </button>
+
+              <span id="contact-feedback" class="text-xs font-mono text-emeraldNeon hidden"></span>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ==================== 3. BLOG / LEARNING LOG MODE ==================== -->
+
+    <section id="view-blog" class="hidden space-y-6 pb-12">
+
+
+
+      <!-- Blog List View -->
+
+      <div id="blog-list-view" class="space-y-6">
+
+        <!-- Blog Header -->
+
+        <div class="bg-panel border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+
+          <div class="space-y-1.5">
+
+            <div class="inline-flex items-center gap-2 text-xs font-mono text-cyanNeon">
+
+              <span>~/blog/</span>
+
+              <span class="text-gray-500">•</span>
+
+              <span class="text-emeraldNeon">Markdown Enabled</span>
+
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Learning Log &amp; Tech Notes</h1>
+
+            <p class="text-sm text-gray-400">Documenting what I learn in QA, Python, Linux, Networking &amp; DevOps.</p>
+
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+
+            <button
+
+              onclick="openBlogEditor()"
+
+              class="px-4 py-2.5 rounded-xl bg-emeraldNeon text-bg font-mono font-semibold text-xs sm:text-sm hover:bg-emeraldNeon/90 transition-all shadow-lg shadow-emeraldNeon/15"
+
+            >
+
+              + Write New Post
+
+            </button>
+
+            <button
+
+              onclick="exportAllBlogsJSON()"
+
+              class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 font-mono text-xs transition-all"
+
+              title="Backup all posts as JSON"
+
+            >
+
+              Export All (.json)
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Search & Tag Filters -->
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+
+          <div class="relative flex-1 max-w-md">
+
+            <svg class="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+
+            </svg>
+
+            <input
+
+              id="blog-search-input"
+
+              type="text"
+
+              oninput="renderBlogList()"
+
+              placeholder="Search posts by title, tag, or content..."
+
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-panel border border-white/10 focus:border-cyanNeon outline-none text-sm text-white placeholder-gray-500 transition-colors"
+
+            />
+
+          </div>
+
+          <div id="blog-tag-filters" class="flex flex-wrap items-center gap-2">
+
+            <!-- Tag filter pills rendered by script.js -->
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Blog Cards Grid -->
+
+        <div id="blog-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <!-- Blog cards rendered by script.js -->
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Blog Article Reader View -->
+
+      <div id="blog-reader-view" class="hidden space-y-6">
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+
+          <button
+
+            onclick="closeBlogReader()"
+
+            class="px-3.5 py-2 rounded-xl bg-panel hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-mono text-gray-300 hover:text-white transition-all flex items-center gap-2"
+
+          >
+
+            <span>←</span>
+
+            <span>Back to All Posts</span>
+
+          </button>
+
+          <div id="reader-actions" class="flex flex-wrap items-center gap-2">
+
+            <!-- Edit, Delete, Download .md buttons injected by script.js -->
+
+          </div>
+
+        </div>
+
+
+
+        <article class="bg-panel border border-white/10 rounded-2xl p-6 sm:p-10 space-y-6 max-w-5xl mx-auto">
+
+          <header class="space-y-3 border-b border-white/10 pb-6">
+
+            <div id="reader-tags" class="flex flex-wrap gap-2"></div>
+
+            <h1 id="reader-title" class="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight"></h1>
+
+            <div id="reader-meta" class="text-xs font-mono text-gray-400 flex flex-wrap items-center gap-3"></div>
+
+          </header>
+
+          <div id="reader-content" class="space-y-4 text-gray-300 text-sm sm:text-base leading-relaxed">
+
+            <!-- Rendered Markdown HTML -->
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- ==================== FOOTER ==================== -->
+
+  <footer class="border-t border-white/10 py-4 mt-auto">
+
+    <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-gray-500">
+
+      <span>© <span id="footer-year"></span> Krishna Singh • Built with clean HTML, Tailwind &amp; Vanilla JS</span>
+
+      <span class="text-gray-400">Status: <span class="text-emeraldNeon">All Systems Operational</span></span>
+
+    </div>
+
+  </footer>
+
+
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event, 'project-modal')">
+
+    <div class="bg-panel border border-white/15 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+
+      <div class="flex items-start justify-between gap-4">
+
+        <div>
+
+          <span id="modal-proj-type" class="text-xs font-mono text-cyanNeon uppercase tracking-wider"></span>
+
+          <h3 id="modal-proj-title" class="text-2xl font-bold text-white mt-1"></h3>
+
+        </div>
+
+        <button onclick="closeModal('project-modal')" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors" aria-label="Close modal">
+
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+
+          </svg>
+
+        </button>
+
+      </div>
+
+      <p id="modal-proj-desc" class="text-sm sm:text-base text-gray-300 leading-relaxed"></p>
+
+      <div>
+
+        <h4 class="text-xs font-mono text-gray-400 uppercase tracking-wider mb-2.5">Key Highlights</h4>
+
+        <ul id="modal-proj-highlights" class="space-y-2 text-sm text-gray-300"></ul>
+
+      </div>
+
+      <div>
+
+        <h4 class="text-xs font-mono text-gray-400 uppercase tracking-wider mb-2.5">Tech Stack</h4>
+
+        <div id="modal-proj-stack" class="flex flex-wrap gap-2"></div>
+
+      </div>
+
+      <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+
+        <a id="modal-proj-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-cyanNeon/15 hover:bg-cyanNeon/25 text-cyanNeon border border-cyanNeon/30 font-mono text-xs sm:text-sm transition-all">
+
+          View Repository / Link ↗
+
+        </a>
+
+        <button onclick="closeModal('project-modal')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs sm:text-sm transition-all">
+
+          Close
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ==================== PRINTABLE RESUME MODAL ==================== -->
+
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event, 'resume-modal')">
+
+    <div class="bg-panel border border-white/15 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+
+      <!-- Modal Action Bar (hidden when printing) -->
+
+      <div class="no-print bg-[#15181e] px-6 py-4 border-b border-white/10 flex items-center justify-between gap-3">
+
+        <div class="flex items-center gap-2">
+
+          <span class="w-2.5 h-2.5 rounded-full bg-cyanNeon"></span>
+
+          <h3 class="font-mono text-sm sm:text-base font-semibold text-white">Resume Preview</h3>
+
+        </div>
+
+        <div class="flex items-center gap-2">
+
+          <button
+
+            onclick="window.print()"
+
+            class="px-4 py-1.5 rounded-lg bg-cyanNeon text-bg font-mono font-semibold text-xs sm:text-sm hover:bg-cyanNeon/90 transition-all"
+
+          >
+
+            Print / Save as PDF
+
+          </button>
+
+          <button onclick="closeModal('resume-modal')" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors" aria-label="Close resume modal">
+
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+
+            </svg>
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Printable Resume Content -->
+
+      <div id="resume-printable" class="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
+
+        <!-- Header -->
+
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-white/10 print-border pb-5">
+
+          <div>
+
+            <h2 id="res-name" class="text-2xl sm:text-3xl font-bold text-white print-dark-text"></h2>
+
+            <p id="res-headline" class="text-sm sm:text-base font-mono text-cyanNeon print-muted-text mt-1"></p>
+
+          </div>
+
+          <div id="res-meta" class="text-xs font-mono text-gray-400 print-muted-text sm:text-right space-y-0.5"></div>
+
+        </div>
+
+
+
+        <!-- Summary -->
+
+        <div class="space-y-2">
+
+          <h3 class="text-xs font-mono uppercase tracking-wider text-emeraldNeon print-dark-text font-semibold">Professional Summary</h3>
+
+          <p id="res-bio" class="text-xs sm:text-sm text-gray-300 print-muted-text leading-relaxed"></p>
+
+        </div>
+
+
+
+        <!-- Technical Skills -->
+
+        <div class="space-y-2">
+
+          <h3 class="text-xs font-mono uppercase tracking-wider text-emeraldNeon print-dark-text font-semibold">Technical Skills</h3>
+
+          <div id="res-skills" class="space-y-1.5 text-xs sm:text-sm"></div>
+
+        </div>
+
+
+
+        <!-- Experience -->
+
+        <div class="space-y-2">
+
+          <h3 class="text-xs font-mono uppercase tracking-wider text-emeraldNeon print-dark-text font-semibold">Experience</h3>
+
+          <div class="space-y-1.5">
+
+            <div class="flex items-center justify-between">
+
+              <span class="font-semibold text-white print-dark-text text-sm">QA Engineer — upGrad</span>
+
+              <span class="text-xs font-mono text-gray-400 print-muted-text">Full-Time</span>
+
+            </div>
+
+            <p class="text-xs sm:text-sm text-gray-300 print-muted-text leading-relaxed">
+
+              Perform Manual Testing, REST API Testing (Postman), and Database Testing (SQL) across end-to-end frontend, backend, and API workflows. Conduct Functional, Regression, Smoke, and Retesting cycles, manage defect lifecycles in Jira, and maintain test documentation and execution reports in collaboration with developers and business analysts.
+
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Projects -->
+
+        <div class="space-y-3">
+
+          <h3 class="text-xs font-mono uppercase tracking-wider text-emeraldNeon print-dark-text font-semibold">Selected Projects</h3>
+
+          <div id="res-projects" class="space-y-4"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ==================== BLOG WRITE / EDIT EDITOR MODAL ==================== -->
+
+  <div id="blog-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event, 'blog-editor-modal')">
+
+    <div class="bg-panel border border-white/15 rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+
+      <!-- Editor Header -->
+
+      <div class="bg-[#15181e] px-6 py-4 border-b border-white/10 flex items-center justify-between">
+
+        <div class="flex items-center gap-2">
+
+          <span class="w-2.5 h-2.5 rounded-full bg-emeraldNeon"></span>
+
+          <h3 id="editor-modal-title" class="font-mono text-sm sm:text-base font-semibold text-white">Write New Post</h3>
+
+        </div>
+
+        <button onclick="closeModal('blog-editor-modal')" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors" aria-label="Close editor">
+
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+
+          </svg>
+
+        </button>
+
+      </div>
+
+
+
+      <!-- Editor Body -->
+
+      <form id="blog-editor-form" onsubmit="saveBlogPost(event)" class="flex-1 overflow-y-auto p-6 space-y-4">
+
+        <input type="hidden" id="editor-post-id" value="" />
+
+
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+          <div class="sm:col-span-2">
+
+            <label for="editor-title" class="block text-xs font-mono text-gray-400 mb-1.5">Post Title</label>
+
+            <input
+
+              id="editor-title"
+
+              type="text"
+
+              required
+
+              placeholder="e.g., Understanding Docker Volumes in 5 Minutes"
+
+              class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-white/10 focus:border-cyanNeon outline-none text-sm text-white placeholder-gray-600"
+
+            />
+
+          </div>
+
+          <div>
+
+            <label for="editor-tags" class="block text-xs font-mono text-gray-400 mb-1.5">Tags (comma-separated)</label>
+
+            <input
+
+              id="editor-tags"
+
+              type="text"
+
+              placeholder="Linux, DevOps, QA"
+
+              class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-white/10 focus:border-cyanNeon outline-none text-sm text-white placeholder-gray-600"
+
+            />
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Write / Preview Toggle + Formatting Toolbar -->
+
+        <div class="space-y-2">
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+
+            <div class="flex items-center bg-bg p-1 rounded-lg border border-white/10">
+
+              <button type="button" id="tab-editor-write" onclick="setEditorTab('write')" class="px-3 py-1 rounded-md text-xs font-mono font-semibold bg-cyanNeon text-bg">Write</button>
+
+              <button type="button" id="tab-editor-preview" onclick="setEditorTab('preview')" class="px-3 py-1 rounded-md text-xs font-mono text-gray-400 hover:text-white">Preview</button>
+
+            </div>
+
+
+
+            <div id="editor-toolbar" class="flex flex-wrap items-center gap-1.5">
+
+              <button type="button" onclick="insertMarkdown('h2')" class="px-2 py-1 rounded-md bg-bg hover:bg-white/10 border border-white/10 text-xs font-mono text-gray-300" title="Heading 2">H2</button>
+
+              <button type="button" onclick="insertMarkdown('bold')" class="px-2 py-1 rounded-md bg-bg hover:bg-white/10 border border-white/10 text-xs font-mono font-bold text-gray-300" title="Bold">B</button>
+
+              <button type="button" onclick="insertMarkdown('code')" class="px-2 py-1 rounded-md bg-bg hover:bg-white/10 border border-white/10 text-xs font-mono text-gray-300" title="Inline Code">&lt;/&gt;</button>
+
+              <button type="button" onclick="insertMarkdown('codeblock')" class="px-2 py-1 rounded-md bg-bg hover:bg-white/10 border border-white/10 text-xs font-mono text-gray-300" title="Code Block">Code Block</button>
+
+              <button type="button" onclick="insertMarkdown('list')" class="px-2 py-1 rounded-md bg-bg hover:bg-white/10 border border-white/10 text-xs font-mono text-gray-300" title="Bullet List">• List</button>
+
+            </div>
+
+          </div>
+
+
+
+          <textarea
+
+            id="editor-content"
+
+            rows="12"
+
+            required
+
+            placeholder="Write your learning notes using Markdown (# Heading, **bold**, `inline code`, fenced code blocks, - bullets)..."
+
+            class="w-full p-4 rounded-xl bg-bg border border-white/10 focus:border-cyanNeon outline-none text-sm font-mono text-gray-200 placeholder-gray-600 leading-relaxed resize-y"
+
+          ></textarea>
+
+
+
+          <div
+
+            id="editor-preview-box"
+
+            class="hidden min-h-[260px] max-h-[380px] overflow-y-auto p-5 rounded-xl bg-bg border border-white/10 space-y-3 text-sm text-gray-300 leading-relaxed"
+
+          ></div>
+
+        </div>
+
+
+
+        <!-- Editor Footer Actions -->
+
+        <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+
+          <span class="text-xs font-mono text-gray-500">Saved locally to browser &amp; synced with Terminal</span>
+
+          <div class="flex items-center gap-2">
+
+            <button type="button" onclick="closeModal('blog-editor-modal')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs sm:text-sm">Cancel</button>
+
+            <button type="submit" id="editor-submit-btn" class="px-5 py-2 rounded-xl bg-emeraldNeon text-bg font-mono font-semibold text-xs sm:text-sm hover:bg-emeraldNeon/90 transition-all">
+
+              Publish Post
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- External JavaScript -->
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
