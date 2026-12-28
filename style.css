@@ -6,9 +6,9 @@ Place this file inside the SAME folder as index.html and script.js
 
 ========================================================================= */
 
-html { background-color: #111317; height: 100%; margin: 0; padding: 0; }
+html { background-color: #111317; height: 100%; margin: 0; padding: 0; -webkit-text-size-adjust: 100%; }
 
-body { background-color: #111317 !important; color: #e5e7eb; font-family: 'Inter', system-ui, -apple-system, sans-serif; overflow-x: hidden; min-height: 100vh !important; margin: 0; padding: 0; display: flex; flex-direction: column; }
+body { background-color: #111317 !important; color: #e5e7eb; font-family: 'Inter', system-ui, -apple-system, sans-serif; overflow-x: hidden; min-height: 100vh !important; min-height: 100dvh !important; margin: 0; padding: 0; display: flex; flex-direction: column; }
 
 /* Full-width responsive layout across all screen sizes */ header > div, main, footer > div { max-width: 100% !important; width: 100% !important; }
 
@@ -16,7 +16,9 @@ main { flex: 1 1 auto !important; display: flex !important; flex-direction: colu
 
 /* Stretch CLI Terminal to fill full viewport height & push footer down */ #view-terminal:not(.hidden) { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; gap: 1rem; }
 
-#terminal-window { flex: 1 1 auto !important; width: 100% !important; min-height: calc(100vh - 255px) !important; max-height: calc(100vh - 255px) !important; }
+#terminal-window { flex: 1 1 auto !important; width: 100% !important; min-height: calc(100vh - 255px) !important; max-height: calc(100vh - 255px) !important; min-height: calc(100dvh - 255px) !important; max-height: calc(100dvh - 255px) !important; }
+
+/* Prevent long lines or ASCII banners from breaking layout */ #terminal-output { overflow-x: auto; word-break: break-word; }
 
 footer { margin-top: auto !important; background-color: #111317; }
 
@@ -35,6 +37,46 @@ footer { margin-top: auto !important; background-color: #111317; }
 /* Subtle neon glow utilities */ .glow-cyan { box-shadow: 0 0 18px rgba(0, 240, 255, 0.14); }
 
 .glow-emerald { box-shadow: 0 0 18px rgba(0, 255, 157, 0.14); }
+
+/* ==================== MOBILE & TABLET RESPONSIVENESS ==================== */
+
+/* Tablets & Small Laptops */ @media (max-width: 1024px) { #terminal-window { min-height: calc(100dvh - 245px) !important; max-height: calc(100dvh - 245px) !important; } }
+
+/* Phones (Portrait & Landscape) / @media (max-width: 768px) { / Allow navbar to wrap cleanly without overflowing horizontally */ header > div { height: auto !important; min-height: 3.75rem; padding-top: 0.65rem !important; padding-bottom: 0.65rem !important; flex-wrap: wrap; row-gap: 0.55rem; }
+
+main { padding-left: 0.75rem !important; padding-right: 0.75rem !important; padding-top: 0.75rem !important; padding-bottom: 0.75rem !important; }
+
+/* Comfortable terminal height on mobile screens */ #terminal-window { min-height: 52dvh !important; max-height: 62dvh !important; border-radius: 1rem !important; }
+
+#terminal-body { padding: 0.85rem !important; font-size: 13px !important; line-height: 1.55 !important; }
+
+/* Keep the welcome ASCII banner on one scrollable line instead of garbled wrapping */ #terminal-output > div:first-child > div:first-child { overflow-x: auto; white-space: nowrap; font-size: 10px; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+
+/* Prevent iOS Safari from auto-zooming when tapping inputs */ #terminal-input, input[type="text"], input[type="email"], input[type="password"], textarea { font-size: 16px !important; }
+
+#terminal-input-line { gap: 0.35rem !important; }
+
+/* Turn Quick Commands into a smooth 1-row horizontal swipe bar on phones */ #quick-chips { flex-wrap: nowrap !important; overflow-x: auto !important; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+
+#quick-chips::-webkit-scrollbar { display: none; }
+
+#quick-chips button { flex: 0 0 auto; white-space: nowrap; padding: 0.45rem 0.75rem !important; }
+
+/* Better spacing for Portfolio & Blog sections on phones */ #view-gui, #view-blog { padding-bottom: 2rem !important; }
+
+#view-gui > div, #blog-list-view > div:first-child, #blog-reader-view article { border-radius: 1rem !important; }
+
+/* Ensure modals fit cleanly inside mobile screens */ #project-modal > div, #resume-modal > div, #blog-editor-modal > div, #admin-login-modal > div { max-height: 92dvh !important; border-radius: 1rem !important; }
+
+footer > div { text-align: center; gap: 0.35rem; } 
+
+/* Extra-Small Phones (320px - 420px) */ @media (max-width: 420px) { header > div { justify-content: center !important; }
+
+header > div > button:first-child { width: 100%; justify-content: center; font-size: 0.85rem; }
+
+header > div > div { width: 100%; justify-content: space-between; }
+
+#btn-mode-terminal, #btn-mode-gui, #btn-mode-blog { padding-left: 0.55rem !important; padding-right: 0.55rem !important; font-size: 0.75rem !important; } }
 
 /* ==================== LIGHT THEME OVERRIDES ==================== */ html.light, html.light body { background-color: #f8fafc !important; color: #0f172a !important; transition: background-color 0.25s ease, color 0.25s ease; }
 

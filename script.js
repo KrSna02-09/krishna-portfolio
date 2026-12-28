@@ -286,7 +286,6 @@ const QUICK_COMMANDS = [
   "whoami",
   "ls projects/",
   "cat skills.json",
-  "./run-tests.sh",
   "ls blog/",
   "socials",
   "gui",
@@ -302,7 +301,6 @@ const ALL_COMMANDS = [
   "blog",
   "cat skills.json",
   "cat learn-devops.txt",
-  "./run-tests.sh",
   "write",
   "nano blog",
   "sudo login",
@@ -562,9 +560,8 @@ function escapeHTML(str) {
 function printWelcomeBanner() {
   const banner = `
     <div class="text-cyanNeon font-semibold leading-snug mb-1">
-      ╔══════════════════════════════════════════════════════════════╗<br/>
-      ║  KRISHNA SINGH // CLOUD &amp; DEVOPS ENGINEER PORTFOLIO v2.0     ║<br/>
-      ╚══════════════════════════════════════════════════════════════╝
+    KRISHNA SINGH // CLOUD &amp; DEVOPS ENGINEER
+    
     </div>
     <div class="text-gray-300">
       Welcome! Type <span class="text-emeraldNeon font-semibold">'help'</span> to see available commands, or click any quick chip below.
@@ -706,8 +703,6 @@ function runCommand(rawCmd) {
     appendOutput(`<div class="text-yellow-400">Owner session locked. Blog is now read-only.</div>`);
   } else if (lower === "cat skills.json") {
     cmdCatSkills();
-  } else if (lower === "./run-tests.sh") {
-    cmdRunTests();
   } else if (lower === "cat learn-devops.txt" || lower === "socials") {
     cmdSocials();
   } else if (lower === "contact") {
@@ -740,7 +735,6 @@ function cmdHelp() {
     ["ls / ls projects/", "List directories and featured projects"],
     ["cat projects/<name>", "Print detailed specs for a specific project"],
     ["cat skills.json", "Display syntax-highlighted technical skills"],
-    ["./run-tests.sh", "Run live automated QA & DevOps verification suite"],
     ["ls blog/ (or blog)", "List all blog posts & learning notes"],
     ["cat blog/<slug>", "Read a blog post right inside the terminal"],
     ["write (or nano blog)", "Open the Blog Editor to write a new post"],
@@ -769,7 +763,6 @@ function cmdLsRoot() {
       <button onclick="runCommand('ls projects/')" class="text-cyanNeon hover:underline font-semibold">projects/</button>
       <button onclick="runCommand('ls blog/')" class="text-cyanNeon hover:underline font-semibold">blog/</button>
       <button onclick="runCommand('cat skills.json')" class="text-gray-200 hover:text-emeraldNeon">skills.json</button>
-      <button onclick="runCommand('./run-tests.sh')" class="text-emeraldNeon hover:underline">run-tests.sh*</button>
       <button onclick="runCommand('cat learn-devops.txt')" class="text-gray-200 hover:text-emeraldNeon">learn-devops.txt</button>
     </div>
   `);
